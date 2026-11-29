@@ -958,3 +958,42 @@ body.homepage .speech{max-width:220px!important;padding:13px 18px!important;font
 @keyframes contactSuccessIn{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes successSpark{0%,100%{transform:rotate(-10deg) scale(.92)}50%{transform:rotate(12deg) scale(1.12)}}
 @media(prefers-reduced-motion:reduce){.contact-success,.contact-success__spark{animation:none!important}}
+
+
+/* V42 FIX: mobile navigation must override the homepage's hidden-nav rule. */
+@media (max-width: 650px) {
+  body.homepage .site-header {
+    position: relative;
+    z-index: 100;
+  }
+  body.homepage .menu-toggle {
+    position: relative;
+    z-index: 102;
+    cursor: pointer;
+  }
+  body.homepage .nav.open {
+    display: flex !important;
+    position: absolute;
+    z-index: 101;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 20px 7vw 25px;
+    background: #1c1026;
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+/* V42 FIX: restore the per-letter hop on hover without cancelling pointer-led movement. */
+@keyframes zephyraLetterHop {
+  0%, 100% { translate: 0 0; }
+  34% { translate: 0 -10px; }
+  62% { translate: 0 2px; }
+}
+:where(h1,h2,h3,h4,.page-title,.manifesto,.little-note,.home-note strong):hover .zephyra-heading-letter {
+  animation: zephyraLetterHop .62s cubic-bezier(.2,.8,.25,1) both !important;
+  animation-delay: calc(var(--letter-index, 0) * 22ms);
+  color: var(--mint, #c9f4df);
+}
